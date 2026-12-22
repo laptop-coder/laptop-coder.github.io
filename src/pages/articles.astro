@@ -1,15 +1,33 @@
 ---
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
-import Content from '../components/Content.astro';
+import Data from '../components/Data.astro';
 import Footer from '../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+
+const articles = (await getCollection('articles')).sort((a,b)=> b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <Layout>
     <Header/>
-    <Content>
-        <div></div>
-    </Content>
+    <Data>
+        {articles.map(article => <a class='block' href={`/articles/${article.id}`}><h4>{article.data.title}</h4></a>)}
+    </Data>
 
     <Footer/>
 </Layout>
+
+<style>
+    a {
+        text-decoration: none;
+        outline: 0;
+        color: inherit;
+        font-size: 15pt;
+    }
+    .block {
+        display: flex;
+        border: 1px solid #444;
+        border-radius: 10px;
+        padding: 10px;
+    }
+</style>
