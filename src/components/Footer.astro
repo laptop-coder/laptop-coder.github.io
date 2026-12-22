@@ -1,9 +1,27 @@
-<footer><span>Email: coderlaptop@gmail.com</span> <span>GitHub: https://github.com/laptop-coder</span></footer>
+---
+import { Mail, GitBranch } from '@lucide/astro';
+---
+
+<footer><a href="mailto:coderlaptop@gmail.com"><Mail/> coderlaptop@gmail.com</a> <a href="https://github.com/laptop-coder"><GitBranch/> https://github.com/laptop-coder</a></footer>
 
 <style>
+    a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-direction: row;
+        text-decoration: none;
+        outline: 0;
+        color: inherit;
+    }
+
     footer {
         display: flex;
         justify-content: space-evenly;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
         color: #777;
         padding: 30px;
     }
