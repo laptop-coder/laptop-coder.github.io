@@ -1,14 +1,24 @@
-<div>
-    <slot/>
+<div class="outer">
+    <div class="inner">
+        <slot/>
+    </div>
 </div>
 
 <style>
-    div {
+    .inner {
+        max-width: 1000px;
         display: flex;
         flex: 1;
         height: 100%;
         flex-direction: column;
         text-align: justify;
         padding: 30px;
+    }
+
+    .outer {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        height: 100%;
     }
 </style>
