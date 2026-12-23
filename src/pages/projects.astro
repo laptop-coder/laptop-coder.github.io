@@ -11,13 +11,19 @@ const projects = (await getCollection('projects')).sort((a,b)=> b.data.pubDate.v
 <Layout>
     <Header/>
     <Data>
-        {projects.map(project => <a class='block' href={`/projects/${project.id}`}><h4>{project.data.title}</h4></a>)}
+        <div class="list">{projects.map(project => <a class='block' href={`/projects/${project.id}`}><span class="title">{project.data.title}</span><span class="description">{project.data.description}</span></a>)}</div>
     </Data>
 
     <Footer/>
 </Layout>
 
 <style>
+    .list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
     a {
         text-decoration: none;
         outline: 0;
@@ -29,10 +35,19 @@ const projects = (await getCollection('projects')).sort((a,b)=> b.data.pubDate.v
         display: flex;
         border: 1px solid #444;
         border-radius: 10px;
-        padding: 10px 30px;
+        padding: 30px 30px;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .block:hover {
         background-color: #252525;
+    }
+
+    .title {
+        font-weight: bold;
+    }
+
+    .description {
     }
 </style>
